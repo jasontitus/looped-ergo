@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vllm-ergo-loop"
+version = "0.1.0"
+description = "Zero-fork vLLM general plugin for Looped Amazon Ergo (ErgoForCausalLM) with recurrent depth and LoopCD-Hidden"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.entry-points."vllm.general_plugins"]
+ergo_loop = "vllm_ergo_loop:register"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vllm_ergo_loop*"]
